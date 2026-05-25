@@ -13,12 +13,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Show build message
-        uses: echo "Building & Testing"
+        run: echo "Building & Testing"
       - name: Setup python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: Install pytest
-        uses: pip install pytest
+        run: pip install pytest
       - name: Run tests
-        uses: python test_app.py -v
+        run: python test_app.py -v
