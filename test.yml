@@ -1,0 +1,28 @@
+name: Run tests
+
+on:
+  push: 
+    branch: ["main"]
+  workflow_dispatch:
+
+permissions:
+  content: read
+  pages: write
+  id-token: write 
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps: 
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Show build message
+        uses: echo "Building & Testing"
+      - name: Setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pytest
+        uses: pip install pytest
+      - name: Run tests
+        uses: python test_app.py -v
